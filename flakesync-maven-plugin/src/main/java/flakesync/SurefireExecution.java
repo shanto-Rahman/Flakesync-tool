@@ -199,6 +199,15 @@ public class SurefireExecution {
                 Constants.getWhitelistFilepath(testname)));
     }
 
+    private void addCMFile(String methodsFile) {
+        String properties = (!checkSysPropsDeprecated())
+            ? "systemPropertyVariables"
+            : "systemProperties";
+        Xpp3Dom propertiesNode =
+            addAttributeToConfig(this.domNode, properties, "").getChild(properties);
+        addAttributeToConfig(propertiesNode, "concurrentmethods", methodsFile);
+    }
+
     private void addCM(String testname) {
         String properties = (!checkSysPropsDeprecated()) ? ("systemPropertyVariables") : ("systemProperties");
         Xpp3Dom propertiesNode = addAttributeToConfig(this.domNode, properties, "").getChild(properties);
@@ -297,11 +306,17 @@ public class SurefireExecution {
         public static SurefireExecution createDelayAllExec(Plugin surefire, String originalArgLine,
                                                            MavenProject mavenProject, MavenSession mavenSession,
                                                            BuildPluginManager pluginManager, String flakesyncDir,
-                                                           String localRepository, String testName, int delay) {
+                                                           String localRepository, String testName, int delay,
+                                                           String methodsFile) {
             SurefireExecution execution = new SurefireExecution(surefire, mavenProject, mavenSession, pluginManager,
                     flakesyncDir, localRepository, delay);
             execution.addTestName(testName);
             execution.addCM(testName);
+            if (methodsFile != null && !methodsFile.trim().isEmpty()) {
+                execution.addCMFile(methodsFile);
+            } else {
+                execution.addCM(testName);
+            }
             execution.addDelay(delay + "");
             execution.addWhitelist(testName);
             execution.setupArgline(PHASE.LOCATIONS_MINIMIZER, originalArgLine);

@@ -38,8 +38,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -50,6 +52,8 @@ public class Utility {
 
     // Map of threads to stack of currently executing methods
     public static Map<Long, Stack<String>> threadToMethods = new ConcurrentHashMap<>();
+    public static Set<String> methodsExecutedDuringTest = Collections.synchronizedSet(new LinkedHashSet<String>());
+
     public static List<Long>  threadCountListFromUtility = new ArrayList(); // To collect thread count
 
     // Set of methods found to have been run concurrently with other methods
@@ -91,6 +95,10 @@ public class Utility {
         } catch (InterruptedException ie) {
             ie.printStackTrace();
         }
+    }
+
+    public static void recordExecutedMethod(String methodName) {
+        methodsExecutedDuringTest.add(methodName);
     }
 
     // Helper method to handle when method has been started, so should be tracked

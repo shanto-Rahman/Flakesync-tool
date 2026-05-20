@@ -35,6 +35,7 @@ import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.plugins.annotations.ResolutionScope;
 
 import java.io.BufferedWriter;
@@ -52,7 +53,10 @@ import java.util.stream.Stream;
 @Mojo(name = "delaylocs", defaultPhase = LifecyclePhase.TEST, requiresDependencyResolution = ResolutionScope.TEST)
 public class RunWithDelaysMojo extends FlakeSyncAbstractMojo {
 
-    int[] delays = {100, 200, 400, 800, 1600, 3200, 6400, 12800};
+    @Parameter(property = "flakesync.methodsFile")
+    protected String methodsFile;
+    //int[] delays = {100, 200, 400, 800, 1600, 3200, 6400, 12800};
+    int[] delays = {5000};
 
     @Override
     public void execute() throws MojoExecutionException, MojoFailureException {
@@ -66,7 +70,7 @@ public class RunWithDelaysMojo extends FlakeSyncAbstractMojo {
                     this.surefire, this.originalArgLine, this.mavenProject,
                     this.mavenSession, this.pluginManager,
                     Paths.get(this.baseDir.getAbsolutePath(), ConfigurationDefaults.DEFAULT_FLAKESYNC_DIR).toString(),
-                    this.localRepository, this.testName, delays[i]);
+                    this.localRepository, this.testName, delays[i], this.methodsFile);
             try {
                 this.executeSurefireExecution(null, cleanExec);
             } catch (MojoExecutionException mee) {

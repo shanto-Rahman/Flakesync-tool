@@ -44,7 +44,9 @@ com.squareup.okhttp.internal.spdy.SpdyConnection
 org.h2.value.CompareMode
 net.sf.ehcache.store.MemoryStore
 org.apache.hadoop.hbase.master.HMaster
+org.apache.hadoop.hdfs.server.datanode.FSDataset
 org.apache.hadoop.hdfs.server.namenode.NameNode
+org.apache.hadoop.hdfs.server.datanode.DataBlockScanner
 org.h2.engine.DatabaseCloser
 org.h2.engine.Database
 ro.isdc.wro.cache.support.DefaultSynchronizedCacheStrategyDecorator
@@ -177,8 +179,6 @@ org.apache.hadoop.hdfs.server.datanode.DataNode
 com.sleepycat.je.
 org.apache.hbase.thirdparty
 org.apache.hadoop.security
-org.apache.hadoop.hbase
-org.apache.hadoop
 com.mchange.v2
 org.apache.hadoop.hdfs.server.namenode.INodeDirectory
 org.apache.ibatis.ognl.OgnlContext
